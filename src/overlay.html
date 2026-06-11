@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <!-- Creeping darkness at the screen edges as pressure rises -->
+    <div id="vignette"></div>
+    <!-- "Take a break" plea once the screen floods -->
+    <div id="plea">
+      <div class="plea-card">
+        <div class="plea-title">Expecto Patronum?</div>
+        <div class="plea-body">
+          You've been at it too long. Stand up, stretch, drink water.<br />
+          The dementors leave when you take a real break.
+        </div>
+      </div>
+    </div>
+    <div id="field"></div>
+
+    <!-- Reusable dementor artwork -->
+    <template id="dementor-tpl">
+      <div class="dementor">
+        <div class="aura"></div>
+        <svg viewBox="0 0 140 240" width="140" height="240">
+          <defs>
+            <radialGradient id="hood" cx="50%" cy="28%" r="62%">
+              <stop offset="0%" stop-color="#23232e" />
+              <stop offset="100%" stop-color="#000000" />
+            </radialGradient>
+            <radialGradient id="void" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#000000" />
+              <stop offset="70%" stop-color="#05050a" />
+              <stop offset="100%" stop-color="#16161f" />
+            </radialGradient>
+            <radialGradient id="eye" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d8ffff" />
+              <stop offset="45%" stop-color="#5ad6ff" />
+              <stop offset="100%" stop-color="rgba(40,120,180,0)" />
+            </radialGradient>
+            <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.2" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Writhing cloak tendrils at the hem (animated independently) -->
+          <g class="tendrils" fill="#08080d">
+            <path class="t t1" d="M30 150 q -6 40 4 78 q 8 -34 6 -76 z" />
+            <path class="t t2" d="M52 160 q -4 44 2 74 q 6 -30 6 -72 z" />
+            <path class="t t3" d="M70 162 q 0 46 0 76 q 4 -32 2 -74 z" />
+            <path class="t t4" d="M88 160 q 4 44 -2 74 q -6 -30 -6 -72 z" />
+            <path class="t t5" d="M110 150 q 6 40 -4 78 q -8 -34 -6 -76 z" />
+          </g>
+
+          <!-- Tattered cloak body -->
+          <path
+            class="cloak"
+            d="M70 10
+               C 36 10, 22 40, 26 74
+               C 18 104, 28 134, 22 166
+               C 32 156, 40 184, 48 168
+               C 56 196, 64 168, 70 200
+               C 76 168, 84 196, 92 168
+               C 100 184, 108 156, 118 166
+               C 112 134, 122 104, 114 74
+               C 118 40, 104 10, 70 10 Z"
+            fill="url(#hood)"
+          />
+
+          <!-- Dark hood opening -->
+          <ellipse class="face" cx="70" cy="44" rx="26" ry="34" fill="url(#void)" />
+
+          <!-- Glowing eyes -->
+          <circle class="eyeball" cx="60" cy="40" r="6" fill="url(#eye)" filter="url(#glow)" />
+          <circle class="eyeball" cx="80" cy="40" r="6" fill="url(#eye)" filter="url(#glow)" />
+
+          <!-- Gaping, soul-sucking mouth -->
+          <ellipse class="mouth" cx="70" cy="62" rx="9" ry="13" fill="#000000" />
+
+          <!-- Reaching skeletal hands -->
+          <path class="arm" d="M26 84 C 6 96, 2 118, 12 132 C 14 114, 28 106, 34 98 Z" fill="#0b0b10" />
+          <path class="hand" d="M10 128 l4 10 m2 -12 l3 11 m2 -12 l2 11" stroke="#3a3a48" stroke-width="1.6" fill="none" />
+          <path class="arm" d="M114 84 C 134 96, 138 118, 128 132 C 126 114, 112 106, 106 98 Z" fill="#0b0b10" />
+          <path class="hand" d="M130 128 l-4 10 m-2 -12 l-3 11 m-2 -12 l-2 11" stroke="#3a3a48" stroke-width="1.6" fill="none" />
+        </svg>
+      </div>
+    </template>
+
+    <script src="overlay.js"></script>
+  </body>
+</html>

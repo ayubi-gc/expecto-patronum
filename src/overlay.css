@@ -1,0 +1,405 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Darkness creeping in from the edges, intensity driven by --pressure */
+#vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--pressure, 0);
+  transition: opacity 1.2s ease;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 5, 0.55) 80%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Dementor                                                            */
+/* ------------------------------------------------------------------ */
+.dementor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 140px;
+  height: 240px;
+  pointer-events: auto;
+  cursor: crosshair;
+  will-change: transform;
+  animation: appear 1s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
+  to {
+    opacity: 0.95;
+    filter: blur(0);
+  }
+}
+
+/* Cold aura that breathes behind the figure */
+.aura {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(40, 70, 110, 0.28) 0%,
+    rgba(20, 30, 60, 0.12) 40%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(6px);
+  animation: aura-breathe 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes aura-breathe {
+  from {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+.dementor svg {
+  display: block;
+  position: relative;
+  filter: drop-shadow(0 0 16px rgba(5, 10, 30, 0.9));
+  animation: sway 4s ease-in-out infinite alternate;
+  transform-origin: 50% 8%;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-5deg) translateY(0);
+  }
+  to {
+    transform: rotate(5deg) translateY(-10px);
+  }
+}
+
+.dementor .cloak {
+  transform-origin: 50% 8%;
+  animation: billow 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes billow {
+  from {
+    transform: scaleX(0.97) skewX(-1.5deg);
+  }
+  to {
+    transform: scaleX(1.05) skewX(1.5deg);
+  }
+}
+
+/* Glowing eyes flicker like a cold flame */
+.dementor .eyeball {
+  transform-origin: center;
+  animation: eye-flicker 2.8s ease-in-out infinite;
+}
+.dementor .eyeball:nth-of-type(2) {
+  animation-delay: 0.4s;
+}
+
+@keyframes eye-flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  72% {
+    opacity: 0.4;
+  }
+}
+
+/* The mouth gapes open as if inhaling */
+.dementor .mouth {
+  transform-origin: 70px 62px;
+  animation: gape 5s ease-in-out infinite;
+}
+
+@keyframes gape {
+  0%,
+  100% {
+    transform: scaleY(0.55) scaleX(0.9);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleY(1.25) scaleX(1.05);
+    opacity: 1;
+  }
+}
+
+/* Hem tendrils writhe independently */
+.dementor .t {
+  transform-origin: top center;
+}
+.t1 { animation: writhe 3.1s ease-in-out infinite alternate; }
+.t2 { animation: writhe 2.6s ease-in-out infinite alternate; animation-delay: 0.3s; }
+.t3 { animation: writhe 3.4s ease-in-out infinite alternate; animation-delay: 0.6s; }
+.t4 { animation: writhe 2.8s ease-in-out infinite alternate; animation-delay: 0.2s; }
+.t5 { animation: writhe 3.0s ease-in-out infinite alternate; animation-delay: 0.5s; }
+
+@keyframes writhe {
+  from {
+    transform: rotate(-7deg) scaleY(0.92);
+  }
+  to {
+    transform: rotate(7deg) scaleY(1.08);
+  }
+}
+
+/* When clicked, the dementor is blasted apart by the light */
+.dementor.banished {
+  animation: banish 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes banish {
+  30% {
+    filter: brightness(3) blur(2px) drop-shadow(0 0 30px #cfefff);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(60px);
+    filter: brightness(6) blur(24px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Patronus burst                                                      */
+/* ------------------------------------------------------------------ */
+.patronus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Bright core flash */
+.patronus .core {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #d8f6ff 25%,
+    rgba(120, 200, 255, 0.6) 55%,
+    rgba(80, 160, 255, 0) 75%
+  );
+  animation: core-flash 0.7s ease-out forwards;
+}
+
+@keyframes core-flash {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Expanding shockwave rings */
+.patronus .ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(200, 240, 255, 0.9);
+  box-shadow: 0 0 24px rgba(150, 220, 255, 0.9), inset 0 0 24px rgba(150, 220, 255, 0.6);
+  transform: translate(-50%, -50%);
+  animation: ring-expand 0.85s ease-out forwards;
+}
+.patronus .ring.r2 {
+  animation-delay: 0.12s;
+  border-color: rgba(150, 210, 255, 0.7);
+}
+
+@keyframes ring-expand {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 0.9;
+    border-width: 6px;
+  }
+  100% {
+    width: 360px;
+    height: 360px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Radiating light rays */
+.patronus .rays {
+  position: absolute;
+  left: -140px;
+  top: -140px;
+  width: 280px;
+  height: 280px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(210, 245, 255, 0.55) 6deg,
+    rgba(255, 255, 255, 0) 12deg,
+    rgba(255, 255, 255, 0) 30deg,
+    rgba(210, 245, 255, 0.55) 36deg,
+    rgba(255, 255, 255, 0) 42deg,
+    rgba(255, 255, 255, 0) 60deg,
+    rgba(210, 245, 255, 0.55) 66deg,
+    rgba(255, 255, 255, 0) 72deg,
+    rgba(255, 255, 255, 0) 90deg,
+    rgba(210, 245, 255, 0.55) 96deg,
+    rgba(255, 255, 255, 0) 102deg,
+    rgba(255, 255, 255, 0) 120deg,
+    rgba(210, 245, 255, 0.55) 126deg,
+    rgba(255, 255, 255, 0) 132deg,
+    rgba(255, 255, 255, 0) 180deg,
+    rgba(210, 245, 255, 0.55) 186deg,
+    rgba(255, 255, 255, 0) 192deg,
+    rgba(255, 255, 255, 0) 240deg,
+    rgba(210, 245, 255, 0.55) 246deg,
+    rgba(255, 255, 255, 0) 252deg,
+    rgba(255, 255, 255, 0) 300deg,
+    rgba(210, 245, 255, 0.55) 306deg,
+    rgba(255, 255, 255, 0) 312deg
+  );
+  -webkit-mask: radial-gradient(circle, #000 8%, rgba(0, 0, 0, 0.4) 30%, transparent 70%);
+  mask: radial-gradient(circle, #000 8%, rgba(0, 0, 0, 0.4) 30%, transparent 70%);
+  animation: rays-spin 0.8s ease-out forwards;
+}
+
+@keyframes rays-spin {
+  0% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+/* Flying sparks */
+.spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, #9fdcff);
+  box-shadow: 0 0 8px #bfeaff;
+  animation: spark-fly 0.7s ease-out forwards;
+}
+
+@keyframes spark-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Plea card                                                           */
+/* ------------------------------------------------------------------ */
+#plea {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#plea.show {
+  opacity: 1;
+}
+
+.plea-card {
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #e8e8f0;
+  background: rgba(5, 5, 12, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(120, 120, 180, 0.25);
+  border-radius: 16px;
+  padding: 28px 36px;
+  box-shadow: 0 0 60px rgba(0, 0, 20, 0.9);
+}
+
+.plea-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  color: #b9c2ff;
+  text-shadow: 0 0 18px rgba(120, 140, 255, 0.6);
+}
+
+.plea-body {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.85;
+}

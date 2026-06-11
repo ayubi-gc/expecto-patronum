@@ -1,0 +1,39 @@
+{
+  "name": "dementor",
+  "version": "0.1.0",
+  "description": "A menu-bar app that summons dementors when you work too long without a break.",
+  "main": "src/main.js",
+  "author": "Hackathon",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "demo": "DEMENTOR_DEMO=1 electron .",
+    "dist": "electron-builder --mac",
+    "dist:universal": "electron-builder --mac --universal"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.hackathon.dementor",
+    "productName": "Dementor",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": "arm64"
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    }
+  }
+}

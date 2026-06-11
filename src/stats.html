@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stats.css" />
+  </head>
+  <body>
+    <header>
+      <div class="glyph">🫥</div>
+      <h1>Dementor</h1>
+      <div id="status" class="status">watching…</div>
+    </header>
+
+    <section class="now">
+      <div class="now-label">Current work streak</div>
+      <div id="streak" class="streak">0m</div>
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+      <div id="streak-hint" class="hint">until the dementors arrive</div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <div id="today-work" class="card-num">0m</div>
+        <div class="card-label">worked today</div>
+      </div>
+      <div class="card">
+        <div id="today-breaks" class="card-num">0</div>
+        <div class="card-label">breaks taken</div>
+      </div>
+      <div class="card">
+        <div id="today-banished" class="card-num">0</div>
+        <div class="card-label">banished</div>
+      </div>
+    </section>
+
+    <section class="history">
+      <div class="history-title">Last 7 days</div>
+      <div id="history-list"></div>
+    </section>
+
+    <script src="stats.js"></script>
+  </body>
+</html>
